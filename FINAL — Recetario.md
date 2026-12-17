@@ -10,294 +10,308 @@ Cada ejercicio corresponde a una fila del mapa del dominio de la consigna (secci
 
 ## Condiciones
 
-- Un archivo por ejercicio: `ejercicio_01.py` … `ejercicio_10.py`. Los ejercicios posteriores pueden importar los anteriores.
+- Un archivo por ejercicio, en la carpeta `recetario/`: `ejercicio1.py` … `ejercicio10.py`. Los ejercicios posteriores pueden importar los anteriores.
+- Las muestras están en `recetario/platos.csv` y `recetario/insumos.csv`.
 - La pregunta teórica se responde en el mismo archivo, en un comentario que empiece con `# TEORIA`.
 - Biblioteca estándar de Python. En búsqueda y ordenamiento no se aceptan `sorted`, `list.sort` ni `bisect`.
-- `Pila` y `Cola` se apoyan en `ListaEnlazada`. Un `list` de Python como almacenamiento de esos TAD no cumple el ejercicio.
+- `Pila` y `Cola` se apoyan en `ListaSimple`. Un `list` de Python como almacenamiento de esos TAD no cumple el ejercicio.
 - Cada excepción propia hereda de `Exception`. El mensaje puede ser breve. No se usa `except:` sin tipo.
 - Las clases de un ejercicio se reutilizan en los siguientes. No hace falta redefinirlas.
 
 ## Datos de este examen
 
-Recetas:
+Platos:
 
-| id | nombre | tiempo_min | dificultad | categoria |
+| codigo | nombre | minutos | nivel | tipo |
 | --- | --- | --- | --- | --- |
-| 1 | Chimichurri | 15 | baja | salsa |
-| 2 | Salsa criolla | 20 | baja | salsa |
-| 3 | Sofrito | 25 | baja | base |
-| 5 | Masa de empanadas | 90 | media | base |
-| 9 | Asado | 180 | media | principal |
-| 10 | Empanadas de carne | 150 | media | principal |
-| 12 | Locro | 150 | alta | principal |
+| 4 | Guacamole | 10 | facil | salsa |
+| 7 | Pico de gallo | 15 | facil | salsa |
+| 11 | Arroz blanco | 20 | facil | base |
+| 15 | Frijoles de olla | 50 | media | base |
+| 18 | Tacos de pollo | 40 | media | plato |
+| 22 | Enchiladas verdes | 55 | media | plato |
+| 30 | Mole poblano | 120 | dificil | plato |
 
-Sub-recetas (`receta_id` usa `subreceta_id`):
+Bases (`plato_codigo` usa `base_codigo`):
 
-| receta_id | subreceta_id |
+| plato_codigo | base_codigo |
 | --- | --- |
-| 9 | 1 |
-| 9 | 2 |
-| 10 | 3 |
-| 10 | 5 |
-| 12 | 3 |
+| 18 | 7 |
+| 18 | 4 |
+| 22 | 18 |
+| 22 | 15 |
+| 30 | 15 |
+| 30 | 11 |
 
-Ingredientes:
+Insumos:
 
-| receta_id | nombre | cantidad | unidad |
+| plato_codigo | nombre | cantidad | unidad |
 | --- | --- | --- | --- |
-| 1 | perejil | 50 | g |
-| 1 | ajo | 4 | dientes |
-| 2 | tomate | 3 | u |
-| 2 | cebolla | 1 | u |
-| 3 | cebolla | 2 | u |
-| 3 | ajo | 2 | dientes |
-| 5 | harina | 500 | g |
-| 5 | agua | 150 | ml |
-| 9 | vacio | 1200 | g |
-| 9 | chorizo | 4 | u |
-| 10 | carne picada | 500 | g |
-| 12 | maiz blanco | 300 | g |
+| 4 | palta | 2 | u |
+| 4 | lima | 1 | u |
+| 4 | cilantro | 10 | g |
+| 7 | tomate | 2 | u |
+| 7 | cebolla | 1 | u |
+| 7 | cilantro | 5 | g |
+| 11 | arroz | 200 | g |
+| 11 | agua | 400 | ml |
+| 15 | porotos | 250 | g |
+| 15 | cebolla | 1 | u |
+| 18 | tortilla | 4 | u |
+| 18 | pollo | 300 | g |
+| 22 | tortilla | 6 | u |
+| 22 | salsa verde | 200 | ml |
+| 30 | chocolate | 40 | g |
+| 30 | chile | 3 | u |
 
-La dificultad se ordena `baja` < `media` < `alta`.
+El nivel se ordena `facil` < `media` < `dificil`. No es el orden alfabético.
 
-Los días del menú son exactamente estas cadenas: `lunes`, `martes`, `miercoles`, `jueves`, `viernes`, `sabado`, `domingo`.
+Las comidas del plan son exactamente estas cadenas: `desayuno`, `almuerzo`, `merienda`, `cena`.
 
 ## Dónde va cada excepción
 
 | Excepción | Ejercicio |
 | --- | --- |
-| `RecetaNoEncontrada` | 2 y 4 |
-| `SubrecetaFaltanteError` | 3 |
-| `IngredienteFaltanteError` | 3 |
-| `PilaVaciaError` | 5 |
-| `ColaVaciaError` | 6 |
-| `ArchivoInvalidoError` | 9 y 10 |
+| `RecetaAusente` | 2 y 4 |
+| `BaseAusente` | 3 |
+| `InsumoVacio` | 3 |
+| `PilaSinElementos` | 5 |
+| `ColaSinElementos` | 6 |
+| `ArchivoMalFormado` | 9 y 10 |
 
 ---
 
 ## Ejercicio 1 — Entidad del catálogo (8 pts)
 
-Definir la clase `Receta`.
+Definir la clase `Plato` en `ejercicio1.py`.
 
-Constructor, en este orden: `id`, `nombre`, `tiempo_min`, `dificultad`, `categoria`.
+Constructor, en este orden: `codigo`, `nombre`, `minutos`, `nivel`, `tipo`.
 
-- `__str__` devuelve `"#9 Asado — 180 min, media, principal"`.
-- `__eq__` es verdadero cuando el otro objeto es una `Receta` con el mismo `id`, aunque el resto de los atributos difiera.
+- `__str__` devuelve `"22 Enchiladas verdes | 55 min | media | plato"`.
+- `__eq__` es verdadero cuando el otro objeto es un `Plato` con el mismo `codigo`, aunque el resto de los atributos difiera.
 
 ### Pregunta teórica
 
-¿Cuál atributo es la identidad de la receta y cuál es estado? ¿La identidad debería poder cambiar después de construido el objeto? Respondé sí o no, en una oración.
+¿Cuál atributo es la identidad del plato y cuál es estado? ¿La identidad debería poder cambiar después de construido el objeto? Respondé sí o no, en una oración.
 
 ---
 
 ## Ejercicio 2 — Catálogo (8 pts)
 
-Definir la clase `LibroRecetas` y la excepción `RecetaNoEncontrada`.
+Definir la clase `Cuaderno` y la excepción `RecetaAusente` en `ejercicio2.py`.
 
-En este ejercicio el libro puede guardarse en un `list` de Python. A partir del ejercicio 4 la colección principal del dominio es una lista enlazada propia.
+En este ejercicio el cuaderno puede guardarse en un `list` de Python. A partir del ejercicio 4 la colección principal del dominio es una lista enlazada propia.
 
-- `agregar(receta)`: si el `id` ya estaba, reemplaza ese objeto.
-- `obtener(id)`: devuelve la `Receta`. Si no está, lanza `RecetaNoEncontrada`.
-- `listar()`: devuelve las recetas en el orden en que quedaron cargadas.
-- `cantidad()`: devuelve cuántas hay.
+- `anotar(plato)`: si el `codigo` ya estaba, reemplaza ese objeto.
+- `abrir(codigo)`: devuelve el `Plato`. Si no está, lanza `RecetaAusente`.
+- `hojas()`: devuelve los platos en el orden en que quedaron cargados.
+- `cuantos()`: devuelve cuántos hay.
 
 ### Pregunta teórica
 
-`obtener` lanza una excepción cuando el id no está, en lugar de devolver `None`. ¿Qué gana quien llama al método? Una oración.
+`abrir` lanza una excepción cuando el codigo no está, en lugar de devolver `None`. ¿Qué gana quien llama al método? Una oración.
 
 ---
 
 ## Ejercicio 3 — Relación recursiva (12 pts)
 
-Definir `ingredientes_totales(receta_id, libro, subrecetas, ingredientes)`.
+Definir `componentes(codigo, cuaderno, bases, insumos)` en `ejercicio3.py`.
 
-- `subrecetas` es una lista de pares `(receta_id, subreceta_id)`.
-- `ingredientes` es una lista de tuplas `(receta_id, nombre, cantidad, unidad)`.
+- `bases` es una lista de pares `(plato_codigo, base_codigo)`.
+- `insumos` es una lista de tuplas `(plato_codigo, nombre, cantidad, unidad)`.
 - La función devuelve una lista de tuplas `(nombre, cantidad, unidad)`.
 
-Orden: primero los ingredientes propios de la receta, en el orden de la tabla; después, cada sub-receta en el orden de la tabla, con el mismo criterio, antes de pasar a la sub-receta hermana.
+Orden: primero cada base, en el orden de la tabla, con el mismo criterio y agotando esa base antes de la hermana; después, los insumos propios del plato, en el orden de la tabla.
 
-Con los datos de este examen, `ingredientes_totales(9, ...)` devuelve:
+Con los datos de este examen, `componentes(22, ...)` devuelve:
 
-1. `("vacio", 1200, "g")`
-2. `("chorizo", 4, "u")`
-3. `("perejil", 50, "g")`
-4. `("ajo", 4, "dientes")`
-5. `("tomate", 3, "u")`
-6. `("cebolla", 1, "u")`
+1. `("tomate", 2, "u")`
+2. `("cebolla", 1, "u")`
+3. `("cilantro", 5, "g")`
+4. `("palta", 2, "u")`
+5. `("lima", 1, "u")`
+6. `("cilantro", 10, "g")`
+7. `("tortilla", 4, "u")`
+8. `("pollo", 300, "g")`
+9. `("porotos", 250, "g")`
+10. `("cebolla", 1, "u")`
+11. `("tortilla", 6, "u")`
+12. `("salsa verde", 200, "ml")`
 
-- Caso base: la receta no tiene sub-recetas. Se devuelven solo sus ingredientes (puede ser una lista vacía).
-- Si `receta_id` no está en el libro, lanza `RecetaNoEncontrada`.
-- Si un `subreceta_id` no está en el libro, lanza `SubrecetaFaltanteError`.
-- Si una fila de ingredientes de una receta que se está expandiendo tiene el nombre vacío, lanza `IngredienteFaltanteError`.
+`componentes(4, ...)` devuelve `[("palta", 2, "u"), ("lima", 1, "u"), ("cilantro", 10, "g")]`.
+
+- Caso base: el plato no tiene bases. Se devuelven solo sus insumos (puede ser una lista vacía).
+- Si `codigo` no está en el cuaderno, lanza `RecetaAusente`.
+- Si un `base_codigo` no está en el cuaderno, lanza `BaseAusente`.
+- Si una fila de insumos de un plato que se está expandiendo tiene el nombre vacío, lanza `InsumoVacio`.
 
 ### Pregunta teórica
 
-Escribí la traza de `ingredientes_totales(9)` con los datos del enunciado. Alcanza con el `receta_id` de cada llamado y el orden en que entran, hasta el caso base.
+Escribí la traza de `componentes(22)` con los datos del enunciado. Alcanza con el `codigo` de cada llamado y el orden en que entran, hasta el caso base.
 
 ---
 
 ## Ejercicio 4 — Colección lineal principal (14 pts)
 
-Definir `Nodo`, `ListaEnlazada` y `MenuSemanal`.
+Definir `Nodo`, `ListaSimple` y `PlanSemanal` en `ejercicio4.py`.
 
-`Nodo` guarda `dato` y `siguiente`. `siguiente` arranca en `None`.
+`Nodo` guarda `valor` y `proximo`. `proximo` arranca en `None`.
 
-`ListaEnlazada` se implementa con nodos. No usa un `list` para guardar los datos.
+`ListaSimple` se implementa con nodos. No usa un `list` para guardar los valores.
 
-- `esta_vacia()`, `tamanio()`
-- `insertar_al_final(dato)`, `insertar_al_inicio(dato)`
-- `quitar_primero()`: saca el primer nodo y devuelve su dato. Pila y cola se apoyan en este método.
-- `eliminar_donde(condicion)`: `condicion` es una función de un argumento. Quita el primer nodo cuyo dato la cumple. Si ninguno la cumple, no cambia la lista y devuelve `False`. Si lo quita, devuelve `True`.
-- `__iter__`: un `for` recorre los datos en orden. Vale un generador con `yield` o una clase con `__next__` y `StopIteration`.
+- `vacia()`, `largo()`
+- `poner_al_final(valor)`, `poner_al_inicio(valor)`
+- `sacar_cabeza()`: saca el primer nodo y devuelve su valor. Pila y cola se apoyan en este método.
+- `quitar_si(condicion)`: `condicion` es una función de un argumento. Quita el primer nodo cuyo valor la cumple. Si ninguno la cumple, no cambia la lista y devuelve `False`. Si lo quita, devuelve `True`.
+- `__iter__`: un `for` recorre los valores en orden. Vale un generador con `yield` o una clase con `__next__` y `StopIteration`.
 
-`MenuSemanal` guarda pares `(dia, receta)` en una `ListaEnlazada`.
+`PlanSemanal` guarda pares `(comida, plato)` en una `ListaSimple`.
 
-- `agregar(dia, receta)`: si ese día ya tenía una receta, la reemplaza. Si `dia` no es uno de los siete nombres, lanza `ValueError`.
-- `quitar(dia)`: saca la receta de ese día. Si ese día no tiene receta, lanza `RecetaNoEncontrada`.
-- `receta_de(dia)`: devuelve la `Receta`. Si el día no tiene, lanza `RecetaNoEncontrada`.
-- `__iter__` recorre los pares `(dia, receta)` en el orden en que se agregaron, usando el iterador de la lista enlazada.
+- `asignar(comida, plato)`: si esa comida ya tenía un plato, reemplaza el plato y el par queda en el mismo lugar. Si `comida` no es una de las cuatro cadenas, lanza `ValueError`.
+- `liberar(comida)`: saca el plato de esa comida. Si esa comida no tiene plato, lanza `RecetaAusente`.
+- `plato_de(comida)`: devuelve el `Plato`. Si la comida no tiene, lanza `RecetaAusente`.
+- `__iter__` recorre los pares `(comida, plato)` en el orden en que se asignaron, usando el iterador de la lista.
 
 ### Pregunta teórica
 
-Para borrar el último nodo hace falta conocer el penúltimo. En una lista enlazada simple, ¿dónde está guardada esa referencia? Una o dos oraciones.
+Para borrar el último nodo hace falta conocer el penúltimo. En esta lista simple, ¿en qué atributo del nodo anterior está esa referencia, y cómo se llega hasta él? Una o dos oraciones.
 
 ---
 
 ## Ejercicio 5 — Pila (10 pts)
 
-Definir `Pila` y `HistorialCocinado`.
+Definir `Pila` y `BitacoraCocina` en `ejercicio5.py`.
 
-`Pila` se implementa sobre `ListaEnlazada`.
+`Pila` se implementa sobre `ListaSimple`.
 
-- `apilar(dato)`, `desapilar()`, `ver_tope()`, `esta_vacia()`
-- `desapilar` y `ver_tope` sobre una pila vacía lanzan `PilaVaciaError`.
+- `empujar(dato)`, `sacar()`, `mirar()`, `sin_elementos()`
+- `sacar` y `mirar` sobre una pila vacía lanzan `PilaSinElementos`.
 
-`HistorialCocinado` usa una `Pila` de `Receta`.
+`BitacoraCocina` usa una `Pila` de `Plato`.
 
-- `cocinar(receta)`: apila la receta.
-- `deshacer()`: devuelve la última receta cocinada y la saca. Si no hay ninguna, lanza `PilaVaciaError`.
-- `ultima()`: devuelve la última sin sacarla. Si no hay, lanza `PilaVaciaError`.
+- `preparar(plato)`: empujan el plato.
+- `retroceder()`: devuelve el último plato preparado y lo saca. Si no hay ninguno, lanza `PilaSinElementos`.
+- `vigente()`: devuelve el último sin sacarlo. Si no hay, lanza `PilaSinElementos`.
 
 ### Pregunta teórica
 
-Se apilan `"A"`, después `"B"`, después `"C"`. Se desapila una vez. ¿Qué queda en el tope? ¿Cómo se llama esta disciplina?
+Se empujan `"Sopa"`, después `"Guiso"`, después `"Postre"`. Se saca una vez. ¿Qué queda en el tope? ¿Cómo se llama esta disciplina?
 
 ---
 
 ## Ejercicio 6 — Cola (10 pts)
 
-Definir `Cola` y `ColaPreparacion`.
+Definir `Cola` y `TurnosCocina` en `ejercicio6.py`.
 
-`Cola` se implementa sobre `ListaEnlazada`.
+`Cola` se implementa sobre `ListaSimple`.
 
-- `encolar(dato)`, `desencolar()`, `ver_frente()`, `esta_vacia()`
-- `desencolar` y `ver_frente` sobre una cola vacía lanzan `ColaVaciaError`.
+- `entrar(dato)`, `salir()`, `ver_primero()`, `sin_elementos()`
+- `salir` y `ver_primero` sobre una cola vacía lanzan `ColaSinElementos`.
 
-`ColaPreparacion` usa una `Cola` de `Receta`.
+`TurnosCocina` usa una `Cola` de `Plato`.
 
-- `encolar(receta)`
-- `siguiente()`: devuelve la receta que entró primero y la saca. Si no hay ninguna, lanza `ColaVaciaError`.
-- `proxima()`: la muestra sin sacarla. Si no hay ninguna, lanza `ColaVaciaError`.
+- `agendar(plato)`
+- `despachar()`: devuelve el plato que entró primero y lo saca. Si no hay ninguno, lanza `ColaSinElementos`.
+- `en_frente()`: lo muestra sin sacarlo. Si no hay ninguno, lanza `ColaSinElementos`.
 
 ### Pregunta teórica
 
-Se encolan A, después B, después C. El primer `desencolar` devuelve A. ¿Por qué no devuelve C?
+Se hacen entrar `"Horno"`, después `"Olla"`, después `"Sarten"`. El primer `salir` devuelve `"Horno"`. ¿Por qué no devuelve `"Sarten"`?
 
 ---
 
 ## Ejercicio 7 — Búsqueda (10 pts)
 
-Definir `busqueda_lineal(recetas, ingredientes, campo, valor)` y `busqueda_binaria(recetas, campo, valor)`.
+Definir `filtrar_platos(platos, insumos, campo, valor)` y `buscar_por_minutos(platos, minutos)` en `ejercicio7.py`.
 
-Reciben y devuelven objetos `Receta`. No convierten el libro a diccionarios.
+Reciben y devuelven objetos `Plato`. No convierten el cuaderno a diccionarios.
 
-`ingredientes` es la lista de tuplas `(receta_id, nombre, cantidad, unidad)`.
+`insumos` es la lista de tuplas `(plato_codigo, nombre, cantidad, unidad)`.
 
-`busqueda_lineal` devuelve la lista de coincidencias, en el orden de `recetas`. Si no hay ninguna, devuelve `[]`.
+`filtrar_platos` devuelve la lista de coincidencias, en el orden de `platos`. Si no hay ninguna, devuelve `[]`.
 
 - `campo == "nombre"`: igualdad con `nombre`.
-- `campo == "categoria"`: igualdad con `categoria`.
-- `campo == "ingrediente"`: la receta tiene una fila de ingredientes con ese `nombre`.
+- `campo == "tipo"`: igualdad con `tipo`.
+- `campo == "insumo"`: el plato tiene una fila de insumos con ese `nombre`.
 
-`busqueda_binaria` busca por `campo == "nombre"` y devuelve una `Receta` o `None`. El llamado es válido cuando `recetas` ya está ordenada de menor a mayor por nombre. Implementar la búsqueda a la mitad, con corte explícito. No recorrer toda la lista.
+`buscar_por_minutos` busca por igualdad de `minutos` y devuelve un `Plato` o `None`. El llamado es válido cuando `platos` ya está ordenada de menor a mayor por `minutos`. Implementar la búsqueda a la mitad, con corte explícito. No recorrer toda la lista.
 
 ### Pregunta teórica
 
-La búsqueda binaria por nombre pide la lista ordenada por nombre. Si la lista está ordenada por tiempo, ¿el resultado es confiable? Respondé sí o no, y por qué, en una oración.
+La búsqueda por minutos pide la lista ordenada por minutos. Si la lista está ordenada por nombre, ¿el resultado es confiable? Respondé sí o no, y por qué, en una oración.
 
 ---
 
 ## Ejercicio 8 — Ordenamiento (10 pts)
 
-Definir `ordenar_seleccion(recetas, campo, descendente)` y `ordenar_insercion(recetas, campo, descendente)`.
+Definir `por_seleccion(platos, campo, descendente)` y `por_insercion(platos, campo, descendente)` en `ejercicio8.py`.
 
-Las dos modifican el orden de la lista y devuelven esa misma lista. `campo` es `"tiempo"` o `"dificultad"`. Con `descendente=False` el orden es de menor a mayor. Para dificultad el orden es `baja` < `media` < `alta`.
+Las dos modifican el orden de la lista y devuelven esa misma lista. `campo` es `"minutos"` o `"nivel"`. Con `descendente=False` el orden es de menor a mayor. `minutos` se compara como entero. Para nivel el orden es `facil` < `media` < `dificil`, no el alfabético.
 
 Tienen que poder usarse así:
 
-- selección por `tiempo`, ascendente
-- inserción por `dificultad`, ascendente
+- selección por `nivel`, descendente
+- inserción por `minutos`, descendente
 
 ### Pregunta teórica
 
-De los dos algoritmos, ¿cuál es estable? Definí estable en una oración.
+De los dos algoritmos, ¿cuál es estable? Si dos platos son nivel `facil`, ¿ese algoritmo los deja en el orden original? Definí estable en una oración.
 
 ---
 
 ## Ejercicio 9 — Archivo de texto (9 pts)
 
-Definir estas cuatro funciones:
+Definir estas cuatro funciones en `ejercicio9.py`:
 
-- `guardar_recetas_csv(ruta, libro)`
-- `cargar_recetas_csv(ruta)` → `LibroRecetas`
-- `guardar_ingredientes_csv(ruta, ingredientes)`
-- `cargar_ingredientes_csv(ruta)` → lista de tuplas `(receta_id, nombre, cantidad, unidad)`
+- `exportar_platos(ruta, cuaderno)`
+- `importar_platos(ruta)` → `Cuaderno`
+- `exportar_insumos(ruta, insumos)`
+- `importar_insumos(ruta)` → lista de tuplas `(codigo, nombre, cantidad, unidad)`
 
-CSV con encabezado, UTF-8, separador coma.
+CSV con encabezado, UTF-8, separador coma. El orden de las columnas no es el del constructor ni el de la tupla en memoria.
 
-Recetas: `id,nombre,tiempo_min,dificultad,categoria`.
+Platos: `nombre,codigo,tipo,nivel,minutos`. Muestra: `recetario/platos.csv`.
 
-Ingredientes: `receta_id,nombre,cantidad,unidad`.
+Insumos: `unidad,cantidad,nombre,codigo`. Muestra: `recetario/insumos.csv`. `importar_insumos` igual arma las tuplas como `(codigo, nombre, cantidad, unidad)`.
 
-Si un archivo no tiene encabezado, si una fila no tiene la cantidad de columnas de su tabla, o si un número no se puede convertir, lanza `ArchivoInvalidoError`.
+Si un archivo no tiene encabezado, si una fila no tiene la cantidad de columnas de su tabla, o si un número no se puede convertir, lanza `ArchivoMalFormado`.
 
 ### Pregunta teórica
 
-Para leer el registro número 10 de `recetas.csv`, ¿hace falta leer los anteriores? Respondé sí o no, y decí si el acceso es secuencial o directo.
+Para leer el registro número 3 de `platos.csv`, ¿hace falta leer los anteriores? Respondé sí o no, y decí si el acceso es secuencial o directo.
 
 ---
 
 ## Ejercicio 10 — Archivo binario (9 pts)
 
-Definir `guardar_binario(ruta, libro)`, `cargar_binario(ruta)` y `actualizar_registro(ruta, posicion, receta)`.
+Definir `guardar_binario(ruta, cuaderno)`, `cargar_binario(ruta)` y `actualizar_minutos(ruta, posicion, minutos)` en `ejercicio10.py`.
 
 Usar `struct` con formato estándar (`<`, sin padding). Las cadenas van en UTF-8, recortadas o rellenadas con `\0` al ancho del campo.
 
-Encabezado, 9 bytes: `"<4scI"`
+Encabezado, 11 bytes: `"<4sBHI"`
 
 | Campo | Formato | Valor |
 | --- | --- | --- |
-| magia | `4s` | `b"AYED"` |
-| tema | `c` | `b"R"` |
-| cantidad | `I` | cantidad de recetas |
+| magia | `4s` | `b"COCI"` |
+| version | `B` | `1` |
+| reserva | `H` | `0` |
+| cantidad | `I` | cantidad de platos |
 
-Registro, 62 bytes: `"<I32sH8s16s"`
+Registro, 38 bytes: `"<H10s24sH"`
 
 | Campo | Formato |
 | --- | --- |
-| id | `I` |
-| nombre | `32s` |
-| tiempo_min | `H` |
-| dificultad | `8s` |
-| categoria | `16s` |
+| codigo | `H` |
+| nivel | `10s` |
+| nombre | `24s` |
+| minutos | `H` |
 
-Los ingredientes no entran en este binario.
+`tipo` no se guarda en el binario de este examen. Al cargar, usar `tipo=""`. Los insumos no entran en este binario.
 
-`actualizar_registro` abre el archivo en lectura-escritura, se posiciona en el registro `posicion` (desde 0) y escribe solo ese registro. La cantidad del encabezado no cambia.
+`actualizar_minutos` abre el archivo en lectura-escritura, se posiciona en el campo `minutos` del registro `posicion` (desde 0) y escribe solo ese `H`. No reescribe el resto del registro. La cantidad del encabezado no cambia.
 
-- Magia distinta de `b"AYED"`, archivo más corto que el encabezado, o `posicion` fuera de rango: `ArchivoInvalidoError`.
+- Magia distinta de `b"COCI"`, archivo más corto que el encabezado, o `posicion` fuera de rango: `ArchivoMalFormado`.
 
 ### Pregunta teórica
 
-`actualizar_registro` cambia una receta sin reescribir el archivo entero. ¿Qué dato del layout permite calcular el byte donde empieza ese registro?
+`actualizar_minutos` cambia los minutos de un plato sin reescribir el registro entero. ¿Qué datos del layout permiten calcular el byte donde empieza el campo minutos?
