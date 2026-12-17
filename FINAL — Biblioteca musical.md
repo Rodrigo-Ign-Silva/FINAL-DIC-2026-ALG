@@ -4,267 +4,269 @@
 **Cuatrimestre:** C2 2026  
 **Tema:** Biblioteca musical  
 **Lenguaje:** Python 3  
-**Puntaje:** 100 puntos. La nota sobre 10 es `puntos / 10`. Se aprueba con 60 puntos.
+**Puntaje:** 100 puntos
 
-Cada ejercicio pide una parte práctica (clases, objetos y funciones) y, al final, una pregunta teórica breve. Las excepciones de la consigna van dentro del ejercicio que las necesita: no hay un ejercicio aparte de excepciones.
-
-Entregar un archivo por ejercicio: `ejercicio_01.py` … `ejercicio_10.py`. La respuesta teórica va al final de ese archivo, en comentarios.
+Cada ejercicio corresponde a una fila del mapa del dominio de la consigna (sección 2). Las excepciones no tienen ejercicio propio: se implementan en el ejercicio donde el dominio las necesita.
 
 ## Condiciones
 
-- Se pueden reutilizar las clases de un ejercicio anterior.
-- La biblioteca (ejercicio 2) puede guardar las canciones en una `list` de Python.
-- La playlist (ejercicio 4) usa `ListaEnlazada`. La pila y la cola se apoyan en esa lista.
-- Búsqueda y ordenamiento se escriben a mano. `list.sort`, `sorted` y `bisect` no se toman como resolución de los ejercicios 7 y 8.
-- Cada excepción es una clase propia que hereda de `Exception`, con un mensaje que explique el caso. Un `except:` sin tipo no cuenta.
-- Los métodos devuelven un valor o lanzan la excepción. Avisar solo con `print` no reemplaza el `return` ni el `raise`.
-- Se asume que las versiones no forman ciclos.
+- Un archivo por ejercicio: `ejercicio_01.py` … `ejercicio_10.py`. Los ejercicios posteriores pueden importar los anteriores.
+- La pregunta teórica se responde en el mismo archivo, en un comentario que empiece con `# TEORIA`.
+- Biblioteca estándar de Python. En búsqueda y ordenamiento no se aceptan `sorted`, `list.sort` ni `bisect`.
+- `Pila` y `Cola` se apoyan en `ListaEnlazada`. Un `list` de Python como almacenamiento de esos TAD no cumple el ejercicio.
+- Cada excepción propia hereda de `Exception`. El mensaje puede ser breve. No se usa `except:` sin tipo.
+- Las clases de un ejercicio se reutilizan en los siguientes. No hace falta redefinirlas.
 
-## Datos de prueba
+## Datos de este examen
+
+Canciones:
 
 | id | titulo | artista | album | genero | anio | duracion_seg |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | De Musica Ligera | Soda Stereo | Cancion Animal | Rock | 1990 | 213 |
 | 12 | Jijiji | Patricio Rey y sus Redonditos de Ricota | Un Baion para el Ojo Idiota | Rock | 1988 | 316 |
 | 13 | Ji Ji Ji | Patricio Rey y sus Redonditos de Ricota | En Directo | Rock | 1992 | 318 |
-| 15 | Alfonsina y el mar | Mercedes Sosa | Mujeres Argentinas | Folklore | 1969 | 298 |
-| 16 | Gracias a la Vida | Mercedes Sosa | Hasta la Victoria | Folklore | 1971 | 271 |
+| 19 | Flaca | Andres Calamaro | Honestidad Brutal | Rock | 1999 | 263 |
+| 31 | Blank Space | Taylor Swift | 1989 | Pop | 2014 | 231 |
+| 51 | Billie Jean | Michael Jackson | Thriller | Pop | 1982 | 294 |
+| 52 | Billie Jean (Remix) | Michael Jackson | Thriller 40 | Pop | 2022 | 292 |
 | 61 | Gracias a la Vida | Violeta Parra | Las Ultimas Composiciones | Folklore | 1966 | 258 |
 | 62 | De Musica Ligera (Unplugged) | Soda Stereo | Comfort y Musica Para Volar | Rock | 1996 | 221 |
-| 70 | Ji Ji Ji (Remix) | Patricio Rey y sus Redonditos de Ricota | Remixes | Rock | 2020 | 300 |
+| 70 | Billie Jean (Club Remix) | Michael Jackson | Examen | Pop | 2023 | 300 |
 
-La canción 70 está solo en este examen, para que la cadena de versiones tenga dos niveles.
+La fila 70 es de este examen.
 
-Versiones (`cancion_id` es una versión de `version_de_id`, con un tipo):
+Versiones (`cancion_id` es una versión de `version_de_id`; `tipo` es `cover`, `live` o `remix`):
 
 | cancion_id | version_de_id | tipo |
 | --- | --- | --- |
 | 13 | 12 | live |
-| 16 | 61 | cover |
+| 52 | 51 | remix |
 | 62 | 1 | live |
-| 70 | 13 | remix |
+| 70 | 52 | remix |
 
-## Puntaje
+## Dónde va cada excepción
 
-| Ej. | Qué cubre | Puntos |
-| --- | --- | --- |
-| 1 | Entidad: Canción | 8 |
-| 2 | Catálogo: biblioteca | 8 |
-| 3 | Relación recursiva: versiones | 12 |
-| 4 | Colección lineal: playlist | 14 |
-| 5 | Pila: historial de reproducción | 10 |
-| 6 | Cola: up next | 10 |
-| 7 | Búsqueda: título, artista, género | 10 |
-| 8 | Ordenamiento: año y duración | 10 |
-| 9 | Archivo de texto: `canciones.csv` | 9 |
-| 10 | Archivo binario: registros de canción | 9 |
-| | **Total** | **100** |
+| Excepción | Ejercicio |
+| --- | --- |
+| `CancionNoEncontrada` | 2, 3 y 4 |
+| `PilaVaciaError` | 5 |
+| `ColaVaciaError` | 6 |
+| `ArchivoInvalidoError` | 9 y 10 |
 
 ---
 
-## Ejercicio 1 — Canción (8 pts)
+## Ejercicio 1 — Entidad del catálogo (8 pts)
 
 Definir la clase `Cancion`.
 
-Atributos: `id` (int), `titulo` (str), `artista` (str), `album` (str), `genero` (str), `anio` (int), `duracion_seg` (int).
+Constructor, en este orden: `id`, `titulo`, `artista`, `album`, `genero`, `anio`, `duracion_seg`.
 
-Métodos:
+- `__str__` devuelve `"#1 De Musica Ligera — Soda Stereo (1990)"`.
+- `__eq__` es verdadero cuando el otro objeto es una `Cancion` con el mismo `id`, aunque el resto de los atributos difiera.
 
-- `duracion_mmss()` devuelve la duración como `m:ss`. `316` → `"5:16"`, `65` → `"1:05"`, `59` → `"0:59"`.
-- `__str__` devuelve `#12 Jijiji | Patricio Rey y sus Redonditos de Ricota | 1988 | 5:16`.
-- `__eq__` compara por `id`.
+### Pregunta teórica
 
-**Teoría.** La duración se guarda en segundos enteros y `duracion_mmss` la calcula. Explicar en dos oraciones por qué conviene guardarla así y no en un string `"5:16"`.
-
----
-
-## Ejercicio 2 — Biblioteca (8 pts)
-
-Definir la clase `Biblioteca`, el catálogo de todas las canciones.
-
-- `agregar(cancion)` incorpora una canción.
-- `cantidad()` devuelve cuántas hay.
-- `obtener(id)` devuelve la canción con ese `id`. Si no está, lanza `CancionNoEncontradaError`.
-- `listar()` devuelve una lista de strings, uno por canción, usando `__str__`.
-- `__iter__` permite recorrer las canciones con un `for`.
-
-La playlist no vive en esta clase.
-
-**Teoría.** En una o dos oraciones: qué guarda la biblioteca y qué guarda una playlist.
+¿Cuál atributo es la identidad de la canción y cuál es estado? ¿La identidad debería poder cambiar después de construido el objeto? Respondé sí o no, en una oración.
 
 ---
 
-## Ejercicio 3 — Versiones (12 pts)
+## Ejercicio 2 — Catálogo (8 pts)
 
-Implementar una función recursiva que lista las versiones derivadas de una canción (cover, live, remix), también las versiones de esas versiones:
+Definir la clase `Biblioteca` y la excepción `CancionNoEncontrada`.
 
-```python
-def versiones_de(biblioteca, versiones, cancion_id) -> list:
-    """Lista de (titulo, tipo) de todo lo derivado, sin incluir la canción original."""
-```
+En este ejercicio el catálogo puede guardarse en un `list` de Python. A partir del ejercicio 4 la colección principal del dominio es una lista enlazada propia.
 
-`versiones` es una lista de tuplas `(cancion_id, version_de_id, tipo)`.
+- `agregar(cancion)`: si el `id` ya estaba, reemplaza ese objeto.
+- `obtener(id)`: devuelve la `Cancion`. Si no está, lanza `CancionNoEncontrada`.
+- `listar()`: devuelve las canciones en el orden en que quedaron cargadas.
+- `cantidad()`: devuelve cuántas hay.
 
-- Caso base: nadie es versión de esta canción. El resultado es la lista vacía.
-- Si hay varias versiones directas, recorrerlas de menor a mayor `cancion_id`.
-- Cada llamada recursiva trae lo derivado de esa versión. El resultado es preorden: primero la versión directa `(titulo, tipo)`, después lo que cuelga de ella.
-- Si `cancion_id` no está en la biblioteca, lanzar `CancionNoEncontradaError`.
+### Pregunta teórica
 
-Con los datos de prueba, Jijiji (12) tiene el vivo Ji Ji Ji (13) y, debajo, el remix (70). Gracias a la Vida de Violeta Parra (61) tiene el cover de Mercedes Sosa (16).
-
-**Teoría.** Escribir el caso base y la secuencia de llamadas de `versiones_de(..., 12)`, indicando qué lista devuelve cada llamada al volver.
+`obtener` lanza una excepción cuando el id no está, en lugar de devolver `None`. ¿Qué gana quien llama al método? Una oración.
 
 ---
 
-## Ejercicio 4 — Playlist sobre lista enlazada (14 pts)
+## Ejercicio 3 — Relación recursiva (12 pts)
 
-Implementar, con nodos propios:
+Definir `versiones_derivadas(cancion_id, biblioteca, versiones)`.
 
-```python
-class Nodo:
-    def __init__(self, dato, siguiente=None): ...
+`versiones` es una lista de tuplas `(cancion_id, version_de_id, tipo)`. La función devuelve las versiones que descienden de `cancion_id`, sin incluirla, en profundidad: cada versión directa se agrega como `(id, tipo)` y enseguida se expanden las versiones de esa versión, antes de pasar a la hermana. El orden entre hermanas es el de la tabla.
 
-class ListaEnlazada:
-    def esta_vacia(self) -> bool: ...
-    def tamanio(self) -> int: ...
-    def insertar_al_inicio(self, dato): ...
-    def insertar_al_final(self, dato): ...
-    def quitar_primero(self): ...
-    def __iter__(self): ...
-```
+Con los datos de este examen:
 
-`quitar_primero` devuelve el dato que estaba al frente y lo saca de la lista. El iterador recorre desde el primero hasta el último y termina con `StopIteration` (o con `yield`).
+- `versiones_derivadas(51, ...)` devuelve `[(52, "remix"), (70, "remix")]`.
+- `versiones_derivadas(1, ...)` devuelve `[(62, "live")]`.
+- `versiones_derivadas(19, ...)` devuelve `[]`.
 
-Definir `Playlist`, que guarda canciones en una `ListaEnlazada`. No tiene tope de cantidad.
+- Caso base: la canción no tiene versiones en la tabla. El resultado de ese llamado es `[]`.
+- Si `cancion_id` no está en la biblioteca, o una versión de la tabla apunta a un id que no está en la biblioteca, lanza `CancionNoEncontrada`.
 
-- `agregar(cancion)` la inserta al final.
-- `quitar(id)` saca la canción con ese `id`. Si no está en la playlist, lanza `CancionNoEncontradaError`.
-- `listar()` devuelve los `__str__` recorriendo el iterador de la lista.
-- `duracion_total()` devuelve la suma de `duracion_seg` recorriendo el iterador. Playlist vacía: `0`.
+### Pregunta teórica
 
-**Teoría.** La lista solo guarda una referencia al primer nodo. ¿Cuántos nodos se recorren para insertar al final cuando ya hay `n` elementos?
+Escribí la traza de `versiones_derivadas(51)` con las filas `(52, 51, remix)` y `(70, 52, remix)`. Alcanza con el `cancion_id` de cada llamado y el orden en que entran, hasta el caso base.
 
 ---
 
-## Ejercicio 5 — Historial de reproducción (10 pts)
+## Ejercicio 4 — Colección lineal principal (14 pts)
 
-Implementar `Pila` sobre `ListaEnlazada` (apilar y desapilar en el extremo del primer nodo):
+Definir `Nodo`, `ListaEnlazada` y `Playlist`.
 
-- `apilar(dato)`
-- `desapilar()` devuelve el tope. Si está vacía, lanza `PilaVaciaError`.
-- `ver_tope()` devuelve el tope y lo deja en la pila. Si está vacía, lanza `PilaVaciaError`.
-- `esta_vacia()`
+`Nodo` guarda `dato` y `siguiente`. `siguiente` arranca en `None`.
 
-Definir `HistorialReproduccion`, que usa una `Pila` de canciones:
+`ListaEnlazada` se implementa con nodos. No usa un `list` para guardar los datos.
 
-- `registrar(cancion)` apila lo que acaba de sonar.
-- `anterior()` desapila y devuelve la canción a la que se vuelve.
-- `ultima()` devuelve la última canción reproducida, sin sacarla.
+- `esta_vacia()`, `tamanio()`
+- `insertar_al_final(dato)`, `insertar_al_inicio(dato)`
+- `quitar_primero()`: saca el primer nodo y devuelve su dato. Pila y cola se apoyan en este método.
+- `eliminar(id)`: quita el primer nodo cuyo `dato.id` sea `id`. Si no está, no cambia la lista y devuelve `False`. Si lo quita, devuelve `True`.
+- `buscar(id)`: devuelve el dato o `None`.
+- `__iter__`: un `for` recorre los datos en orden. Vale un generador con `yield` o una clase con `__next__` y `StopIteration`.
 
-**Teoría.** Se registran, en este orden, Jijiji, Alfonsina y el mar, y De Música Ligera. ¿Qué devuelve el primer `anterior()`? ¿Por qué?
+`Playlist` guarda las canciones en una `ListaEnlazada`. La misma canción puede aparecer más de una vez.
+
+- `agregar(cancion)`: la inserta al final.
+- `quitar(id)`: saca la primera aparición. Si ese id no está en la playlist, lanza `CancionNoEncontrada`.
+- `cantidad()`
+- `__iter__` recorre la playlist usando el iterador de la lista enlazada.
+
+### Pregunta teórica
+
+Para borrar el último nodo hace falta conocer el penúltimo. En una lista enlazada simple, ¿dónde está guardada esa referencia? Una o dos oraciones.
 
 ---
 
-## Ejercicio 6 — Cola de reproducción (10 pts)
+## Ejercicio 5 — Pila (10 pts)
 
-Implementar `Cola` sobre `ListaEnlazada`:
+Definir `Pila` y `HistorialReproduccion`.
 
-- `encolar(dato)` agrega al final.
-- `desencolar()` saca y devuelve el primero. Si está vacía, lanza `ColaVaciaError`.
-- `ver_frente()` devuelve el primero y lo deja en la cola. Si está vacía, lanza `ColaVaciaError`.
-- `esta_vacia()`
+`Pila` se implementa sobre `ListaEnlazada`.
 
-Definir `ColaReproduccion` (la cola “up next”), que usa una `Cola` de canciones:
+- `apilar(dato)`, `desapilar()`, `ver_tope()`, `esta_vacia()`
+- `desapilar` y `ver_tope` sobre una pila vacía lanzan `PilaVaciaError`.
 
-- `encolar_cancion(cancion)`
-- `siguiente()` devuelve la canción que toca ahora.
-- `que_sigue()` devuelve la canción del frente, sin sacarla.
+`HistorialReproduccion` usa una `Pila` de `Cancion`.
 
-**Teoría.** Se encolan, en este orden, Jijiji, Alfonsina y el mar, y De Música Ligera. ¿Qué devuelve el primer `siguiente()`? ¿En qué se diferencia este orden del de la pila del ejercicio 5?
+- `reproducir(cancion)`: apila la canción.
+- `anterior()`: devuelve la última canción reproducida y la saca. Si no hay ninguna, lanza `PilaVaciaError`.
+- `ultima()`: la devuelve sin sacarla. Si no hay, lanza `PilaVaciaError`.
+
+### Pregunta teórica
+
+Se apilan `"A"`, después `"B"`, después `"C"`. Se desapila una vez. ¿Qué queda en el tope? ¿Cómo se llama esta disciplina?
+
+---
+
+## Ejercicio 6 — Cola (10 pts)
+
+Definir `Cola` y `ColaReproduccion`.
+
+`Cola` se implementa sobre `ListaEnlazada`.
+
+- `encolar(dato)`, `desencolar()`, `ver_frente()`, `esta_vacia()`
+- `desencolar` y `ver_frente` sobre una cola vacía lanzan `ColaVaciaError`.
+
+`ColaReproduccion` usa una `Cola` de `Cancion`. Es la cola “up next”.
+
+- `encolar(cancion)`
+- `siguiente()`: devuelve la canción que entró primero y la saca. Si no hay ninguna, lanza `ColaVaciaError`.
+- `proxima()`: la muestra sin sacarla. Si no hay ninguna, lanza `ColaVaciaError`.
+
+### Pregunta teórica
+
+Se encolan A, después B, después C. El primer `desencolar` devuelve A. ¿Por qué no devuelve C?
 
 ---
 
 ## Ejercicio 7 — Búsqueda (10 pts)
 
-Las funciones reciben una `list` de `Cancion`. Se implementan a mano.
+Definir `busqueda_lineal(canciones, campo, valor)` y `busqueda_binaria(canciones, campo, valor)`.
 
-```python
-def busqueda_lineal(canciones, campo, valor) -> list: ...
-def busqueda_binaria_por_titulo(canciones_ordenadas, titulo) -> Cancion: ...
-```
+Reciben y devuelven objetos `Cancion`. No convierten el catálogo a diccionarios.
 
-- `busqueda_lineal`: `campo` es `"titulo"`, `"artista"` o `"genero"`. Devuelve todas las canciones cuyo campo es igual a `valor`, en el orden original. Si no hay ninguna, lista vacía. `"Rock"` y `"Soda Stereo"` tienen que poder buscarse por este camino.
-- Binaria por `titulo`, sobre una lista ya ordenada alfabéticamente por `titulo`. Si el título no está, `CancionNoEncontradaError`. Si hubiera dos canciones con el mismo título, devuelve la primera que encuentre la búsqueda.
+`busqueda_lineal` devuelve la lista de coincidencias, en el orden recibido. Si no hay ninguna, devuelve `[]`.
 
-**Teoría.** ¿Por qué `busqueda_binaria_por_titulo` pide la lista ordenada por título? ¿Qué complejidad tiene sobre `n` canciones, y qué complejidad tiene la búsqueda lineal por artista?
+- `campo == "titulo"`: igualdad con `titulo`.
+- `campo == "artista"`: igualdad con `artista`.
+- `campo == "genero"`: igualdad con `genero`.
+
+`busqueda_binaria` busca por igualdad y devuelve una `Cancion` o `None`. El llamado es válido cuando la lista ya está ordenada de menor a mayor por `campo`. Implementar la búsqueda a la mitad, con corte explícito. No recorrer toda la lista.
+
+`campo` en la binaria es `"titulo"`.
+
+### Pregunta teórica
+
+La búsqueda binaria por título pide la lista ordenada por título. Si la lista está ordenada por año, ¿el resultado es confiable? Respondé sí o no, y por qué, en una oración.
 
 ---
 
 ## Ejercicio 8 — Ordenamiento (10 pts)
 
-Ordenar in-place una `list` de `Cancion` y devolver esa misma lista. Dos algoritmos distintos, escritos a mano:
+Definir `ordenar_seleccion(canciones, campo, descendente)` y `ordenar_insercion(canciones, campo, descendente)`.
 
-```python
-def ordenar_por_anio_seleccion(canciones) -> list:
-    """Selección. Año de mayor a menor."""
+Las dos modifican el orden de la lista y devuelven esa misma lista. `campo` es `"anio"`, `"duracion"` o `"titulo"`. Con `descendente=False` el orden es de menor a mayor. `titulo` se compara como cadena.
 
-def ordenar_por_duracion_insercion(canciones) -> list:
-    """Inserción. duracion_seg de menor a mayor."""
-```
+Tienen que poder usarse así:
 
-Con los datos de prueba, el remix (2020) queda antes que el unplugged (1996) al ordenar por año, y De Música Ligera (213 s) queda antes que Jijiji (316 s) al ordenar por duración.
+- selección por `anio`, ascendente
+- inserción por `duracion`, ascendente
 
-**Teoría.** Dar la complejidad de peor caso de cada algoritmo. ¿Cuál de los dos conserva el orden relativo de dos canciones con la misma clave?
+### Pregunta teórica
 
----
-
-## Ejercicio 9 — `canciones.csv` (9 pts)
-
-Persistir la biblioteca en CSV, UTF-8, separador coma, con encabezado:
-
-```text
-id,titulo,artista,album,genero,anio,duracion_seg
-```
-
-```python
-def guardar_canciones_csv(ruta, biblioteca): ...
-def cargar_canciones_csv(ruta) -> Biblioteca: ...
-```
-
-`cargar_canciones_csv` rearma objetos `Cancion`. Lanza `ArchivoInvalidoError` si el archivo no existe, si el encabezado no es el pedido o si una fila tiene menos columnas.
-
-Las versiones quedan fuera de este archivo.
-
-**Teoría.** Para leer la canción de la fila 50, ¿hay que recorrer las filas anteriores? Explicar en una oración por qué, a partir de cómo está guardado el CSV.
+De los dos algoritmos, ¿cuál es estable? Definí estable en una oración.
 
 ---
 
-## Ejercicio 10 — Registros binarios (9 pts)
+## Ejercicio 9 — Archivo de texto (9 pts)
 
-Archivo binario de registros de longitud fija, con `struct` y formato estándar (`=`, sin padding de alineación).
+Definir `guardar_csv(ruta, biblioteca)` y `cargar_csv(ruta)`.
 
-Encabezado, 9 bytes: magia `4s` con `b"AYED"`, tema `1s` con `b"M"`, cantidad `I`.
+El archivo es CSV con encabezado, codificación UTF-8 y separador coma. Columnas, en este orden: `id,titulo,artista,album,genero,anio,duracion_seg`.
 
-Registro, 144 bytes:
+- `guardar_csv` escribe todas las canciones de la biblioteca.
+- `cargar_csv` devuelve una `Biblioteca` con objetos `Cancion`.
+- Si el archivo no tiene encabezado, si una fila no tiene 7 columnas, o si un número no se puede convertir, lanza `ArchivoInvalidoError`.
+
+La tabla de versiones no entra en este archivo.
+
+### Pregunta teórica
+
+Para leer el registro número 10 de este CSV, ¿hace falta leer los anteriores? Respondé sí o no, y decí si el acceso es secuencial o directo.
+
+---
+
+## Ejercicio 10 — Archivo binario (9 pts)
+
+Definir `guardar_binario(ruta, biblioteca)`, `cargar_binario(ruta)` y `actualizar_registro(ruta, posicion, cancion)`.
+
+Usar `struct` con formato estándar (`<`, sin padding). Las cadenas van en UTF-8, recortadas o rellenadas con `\0` al ancho del campo.
+
+Encabezado, 9 bytes: `"<4scI"`
+
+| Campo | Formato | Valor |
+| --- | --- | --- |
+| magia | `4s` | `b"AYED"` |
+| tema | `c` | `b"M"` |
+| cantidad | `I` | cantidad de canciones |
+
+Registro, 98 bytes: `"<I40s32s16sHI"`
 
 | Campo | Formato |
 | --- | --- |
 | id | `I` |
 | titulo | `40s` |
-| artista | `40s` |
-| album | `40s` |
+| artista | `32s` |
 | genero | `16s` |
 | anio | `H` |
-| duracion_seg | `H` |
+| duracion_seg | `I` |
 
-Las cadenas van en UTF-8, recortadas al ancho y completadas con `\0`. Al leer, se corta en el primer `\0`. El artista más largo de los datos de prueba entra en 40 bytes.
+`album` no se guarda en el binario de este examen. Al cargar, usar `album=""`.
 
-```python
-def guardar_binario(ruta, biblioteca): ...
-def cargar_binario(ruta) -> Biblioteca: ...
-def actualizar_registro(ruta, posicion, cancion): ...
-```
+`actualizar_registro` abre el archivo en lectura-escritura, se posiciona en el registro `posicion` (desde 0) y escribe solo ese registro. La cantidad del encabezado no cambia.
 
-`posicion` es 0-based. `actualizar_registro` escribe un solo registro en su lugar (`seek`) y no reescribe el resto del archivo. Lanza `ArchivoInvalidoError` si la magia no es `AYED`, si el tema no es `M`, si el archivo no cierra justo en `9 + cantidad * 144` bytes, o si `posicion` está fuera de rango.
+- Magia distinta de `b"AYED"`, archivo más corto que el encabezado, o `posicion` fuera de rango: `ArchivoInvalidoError`.
 
-**Teoría.** Escribir la fórmula del byte donde empieza el registro de posición `k`. Usar el tamaño del encabezado y el tamaño del registro.
+### Pregunta teórica
+
+`actualizar_registro` cambia una canción sin reescribir el archivo entero. ¿Qué dato del layout permite calcular el byte donde empieza ese registro?
