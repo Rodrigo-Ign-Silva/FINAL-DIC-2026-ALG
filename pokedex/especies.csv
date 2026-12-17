@@ -1,0 +1,13 @@
+numero,nombre,rapidez,fuerza,vitalidad,resistencia,primario,secundario,region
+252,Treecko,70,45,40,35,Planta,,3
+253,Grovyle,95,65,50,45,Planta,,3
+254,Sceptile,120,85,70,65,Planta,,3
+280,Ralts,40,25,28,25,Psiquico,Hada,3
+281,Kirlia,50,35,38,35,Psiquico,Hada,3
+282,Gardevoir,80,65,68,65,Psiquico,Hada,3
+475,Gallade,80,125,68,65,Psiquico,Lucha,4
+333,Swablu,50,40,45,60,Normal,Volador,3
+334,Altaria,80,70,75,90,Dragon,Volador,3
+307,Meditite,60,40,30,55,Lucha,Psiquico,3
+308,Medicham,80,60,60,75,Lucha,Psiquico,3
+355,Duskull,25,40,20,90,Fantasma,,3

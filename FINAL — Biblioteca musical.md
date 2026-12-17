@@ -10,263 +10,266 @@ Cada ejercicio corresponde a una fila del mapa del dominio de la consigna (secci
 
 ## Condiciones
 
-- Un archivo por ejercicio: `ejercicio_01.py` … `ejercicio_10.py`. Los ejercicios posteriores pueden importar los anteriores.
+- Un archivo por ejercicio, en la carpeta `biblioteca/`: `ejercicio1.py` … `ejercicio10.py`. Los ejercicios posteriores pueden importar los anteriores.
+- La muestra de pistas está en `biblioteca/pistas.csv`.
 - La pregunta teórica se responde en el mismo archivo, en un comentario que empiece con `# TEORIA`.
 - Biblioteca estándar de Python. En búsqueda y ordenamiento no se aceptan `sorted`, `list.sort` ni `bisect`.
-- `Pila` y `Cola` se apoyan en `ListaEnlazada`. Un `list` de Python como almacenamiento de esos TAD no cumple el ejercicio.
+- `Pila` y `Cola` se apoyan en `ListaSimple`. Un `list` de Python como almacenamiento de esos TAD no cumple el ejercicio.
 - Cada excepción propia hereda de `Exception`. El mensaje puede ser breve. No se usa `except:` sin tipo.
 - Las clases de un ejercicio se reutilizan en los siguientes. No hace falta redefinirlas.
 
 ## Datos de este examen
 
-Canciones:
+Pistas:
 
-| id | titulo | artista | album | genero | anio | duracion_seg |
+| codigo | titulo | interprete | disco | estilo | estreno | segundos |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | De Musica Ligera | Soda Stereo | Cancion Animal | Rock | 1990 | 213 |
-| 12 | Jijiji | Patricio Rey y sus Redonditos de Ricota | Un Baion para el Ojo Idiota | Rock | 1988 | 316 |
-| 13 | Ji Ji Ji | Patricio Rey y sus Redonditos de Ricota | En Directo | Rock | 1992 | 318 |
-| 19 | Flaca | Andres Calamaro | Honestidad Brutal | Rock | 1999 | 263 |
-| 31 | Blank Space | Taylor Swift | 1989 | Pop | 2014 | 231 |
-| 51 | Billie Jean | Michael Jackson | Thriller | Pop | 1982 | 294 |
-| 52 | Billie Jean (Remix) | Michael Jackson | Thriller 40 | Pop | 2022 | 292 |
-| 61 | Gracias a la Vida | Violeta Parra | Las Ultimas Composiciones | Folklore | 1966 | 258 |
-| 62 | De Musica Ligera (Unplugged) | Soda Stereo | Comfort y Musica Para Volar | Rock | 1996 | 221 |
-| 70 | Billie Jean (Club Remix) | Michael Jackson | Examen | Pop | 2023 | 300 |
+| 8 | Crimen | Gustavo Cerati | Siempre es Hoy | Rock | 2002 | 244 |
+| 18 | Crimen (Acustico) | Gustavo Cerati | 11 Episodios Sinfonicos | Rock | 2002 | 261 |
+| 19 | Crimen (Mezcla) | Gustavo Cerati | Reversiones | Rock | 2003 | 230 |
+| 28 | Crimen (En Vivo) | Gustavo Cerati | Ahi Vamos Tour | Rock | 2007 | 255 |
+| 33 | 11 y 6 | Fito Paez | El Amor Despues del Amor | Rock | 1992 | 196 |
+| 41 | Los Dinosaurios | Charly Garcia | Clics Modernos | Rock | 1983 | 219 |
+| 55 | Seguir Viviendo sin tu Amor | Luis Alberto Spinetta | Peluson of Milk | Rock | 1991 | 189 |
+| 56 | Seguir Viviendo (En Vivo) | Luis Alberto Spinetta | Bandas Eternas | Rock | 2010 | 205 |
+| 72 | Caravana | Babasonicos | Jessico | Pop | 2001 | 238 |
+| 73 | Caravana (Mezcla) | Babasonicos | Mezclas | Pop | 2004 | 251 |
+| 74 | Caravana (En Vivo) | Babasonicos | Jessico en Vivo | Pop | 2006 | 260 |
 
-La fila 70 es de este examen.
+Relecturas. Cada fila dice que `pista_codigo` es una relectura de `origen_codigo`. `forma` es `acustica`, `directo` o `mezcla`.
 
-Versiones (`cancion_id` es una versión de `version_de_id`; `tipo` es `cover`, `live` o `remix`):
-
-| cancion_id | version_de_id | tipo |
+| pista_codigo | origen_codigo | forma |
 | --- | --- | --- |
-| 13 | 12 | live |
-| 52 | 51 | remix |
-| 62 | 1 | live |
-| 70 | 52 | remix |
+| 18 | 8 | acustica |
+| 19 | 18 | mezcla |
+| 28 | 8 | directo |
+| 56 | 55 | directo |
+| 73 | 72 | mezcla |
+| 74 | 73 | directo |
 
 ## Dónde va cada excepción
 
 | Excepción | Ejercicio |
 | --- | --- |
-| `CancionNoEncontrada` | 2, 3 y 4 |
-| `PilaVaciaError` | 5 |
-| `ColaVaciaError` | 6 |
-| `ArchivoInvalidoError` | 9 y 10 |
+| `PistaNoEncontrada` | 2, 3 y 4 |
+| `PilaSinElementos` | 5 |
+| `ColaSinElementos` | 6 |
+| `ArchivoMalFormado` | 9 y 10 |
 
 ---
 
 ## Ejercicio 1 — Entidad del catálogo (8 pts)
 
-Definir la clase `Cancion`.
+Definir la clase `Pista` en `ejercicio1.py`.
 
-Constructor, en este orden: `id`, `titulo`, `artista`, `album`, `genero`, `anio`, `duracion_seg`.
+Constructor, en este orden: `codigo`, `titulo`, `interprete`, `disco`, `estilo`, `estreno`, `segundos`.
 
-- `__str__` devuelve `"#1 De Musica Ligera — Soda Stereo (1990)"`.
-- `__eq__` es verdadero cuando el otro objeto es una `Cancion` con el mismo `id`, aunque el resto de los atributos difiera.
+- `__str__` devuelve `"8 · Crimen / Gustavo Cerati · 2002"`.
+- `__eq__` es verdadero cuando el otro objeto es una `Pista` con el mismo `codigo`, aunque el resto de los atributos difiera.
 
 ### Pregunta teórica
 
-¿Cuál atributo es la identidad de la canción y cuál es estado? ¿La identidad debería poder cambiar después de construido el objeto? Respondé sí o no, en una oración.
+¿Cuál atributo es la identidad de la pista y cuál es estado? ¿La identidad debería poder cambiar después de construido el objeto? Respondé sí o no, en una oración.
 
 ---
 
 ## Ejercicio 2 — Catálogo (8 pts)
 
-Definir la clase `Biblioteca` y la excepción `CancionNoEncontrada`.
+Definir la clase `Fonoteca` y la excepción `PistaNoEncontrada` en `ejercicio2.py`.
 
 En este ejercicio el catálogo puede guardarse en un `list` de Python. A partir del ejercicio 4 la colección principal del dominio es una lista enlazada propia.
 
-- `agregar(cancion)`: si el `id` ya estaba, reemplaza ese objeto.
-- `obtener(id)`: devuelve la `Cancion`. Si no está, lanza `CancionNoEncontrada`.
-- `listar()`: devuelve las canciones en el orden en que quedaron cargadas.
-- `cantidad()`: devuelve cuántas hay.
+- `incorporar(pista)`: si el `codigo` ya estaba, reemplaza ese objeto.
+- `traer(codigo)`: devuelve la `Pista`. Si no está, lanza `PistaNoEncontrada`.
+- `recorrido()`: devuelve las pistas en el orden en que quedaron cargadas.
+- `cuantas()`: devuelve cuántas hay.
 
 ### Pregunta teórica
 
-`obtener` lanza una excepción cuando el id no está, en lugar de devolver `None`. ¿Qué gana quien llama al método? Una oración.
+`traer` lanza una excepción cuando el codigo no está, en lugar de devolver `None`. ¿Qué gana quien llama al método? Una oración.
 
 ---
 
 ## Ejercicio 3 — Relación recursiva (12 pts)
 
-Definir `versiones_derivadas(cancion_id, biblioteca, versiones)`.
+Definir `relecturas_siguientes(codigo, fonoteca, relecturas)` en `ejercicio3.py`.
 
-`versiones` es una lista de tuplas `(cancion_id, version_de_id, tipo)`. La función devuelve las versiones que descienden de `cancion_id`, sin incluirla, en profundidad: cada versión directa se agrega como `(id, tipo)` y enseguida se expanden las versiones de esa versión, antes de pasar a la hermana. El orden entre hermanas es el de la tabla.
+`relecturas` es una lista de tuplas `(pista_codigo, origen_codigo, forma)`. La función devuelve las relecturas que descienden de `codigo`, sin incluirla, en profundidad. Cada relectura se agrega como `(codigo, titulo, forma)` y enseguida se expanden las relecturas de esa pista, antes de pasar a la hermana. El `titulo` sale de la fonoteca. El orden entre hermanas es el de la tabla.
 
 Con los datos de este examen:
 
-- `versiones_derivadas(51, ...)` devuelve `[(52, "remix"), (70, "remix")]`.
-- `versiones_derivadas(1, ...)` devuelve `[(62, "live")]`.
-- `versiones_derivadas(19, ...)` devuelve `[]`.
+- `relecturas_siguientes(8, ...)` devuelve `[(18, "Crimen (Acustico)", "acustica"), (19, "Crimen (Mezcla)", "mezcla"), (28, "Crimen (En Vivo)", "directo")]`.
+- `relecturas_siguientes(72, ...)` devuelve `[(73, "Caravana (Mezcla)", "mezcla"), (74, "Caravana (En Vivo)", "directo")]`.
+- `relecturas_siguientes(33, ...)` devuelve `[]`.
 
-- Caso base: la canción no tiene versiones en la tabla. El resultado de ese llamado es `[]`.
-- Si `cancion_id` no está en la biblioteca, o una versión de la tabla apunta a un id que no está en la biblioteca, lanza `CancionNoEncontrada`.
+- Caso base: la pista no tiene relecturas en la tabla. El resultado de ese llamado es `[]`.
+- Si `codigo` no está en la fonoteca, o una relectura de la tabla apunta a un codigo que no está en la fonoteca, lanza `PistaNoEncontrada`.
 
 ### Pregunta teórica
 
-Escribí la traza de `versiones_derivadas(51)` con las filas `(52, 51, remix)` y `(70, 52, remix)`. Alcanza con el `cancion_id` de cada llamado y el orden en que entran, hasta el caso base.
+Escribí la traza de `relecturas_siguientes(72)` con las filas `(73, 72, mezcla)` y `(74, 73, directo)`. Alcanza con el `codigo` de cada llamado y el orden en que entran, hasta el caso base.
 
 ---
 
 ## Ejercicio 4 — Colección lineal principal (14 pts)
 
-Definir `Nodo`, `ListaEnlazada` y `Playlist`.
+Definir `Nodo`, `ListaSimple` y `Setlist` en `ejercicio4.py`.
 
-`Nodo` guarda `dato` y `siguiente`. `siguiente` arranca en `None`.
+`Nodo` guarda `valor` y `proximo`. `proximo` arranca en `None`.
 
-`ListaEnlazada` se implementa con nodos. No usa un `list` para guardar los datos.
+`ListaSimple` se implementa con nodos. No usa un `list` para guardar los valores.
 
-- `esta_vacia()`, `tamanio()`
-- `insertar_al_final(dato)`, `insertar_al_inicio(dato)`
-- `quitar_primero()`: saca el primer nodo y devuelve su dato. Pila y cola se apoyan en este método.
-- `eliminar(id)`: quita el primer nodo cuyo `dato.id` sea `id`. Si no está, no cambia la lista y devuelve `False`. Si lo quita, devuelve `True`.
-- `buscar(id)`: devuelve el dato o `None`.
-- `__iter__`: un `for` recorre los datos en orden. Vale un generador con `yield` o una clase con `__next__` y `StopIteration`.
+- `vacia()`, `largo()`
+- `poner_al_final(valor)`, `poner_al_inicio(valor)`
+- `sacar_cabeza()`: saca el primer nodo y devuelve su valor. Pila y cola se apoyan en este método.
+- `quitar_codigo(codigo)`: quita el primer nodo cuyo `valor.codigo` sea `codigo`. Si no está, no cambia la lista y devuelve `False`. Si lo quita, devuelve `True`.
+- `hallar(codigo)`: devuelve el valor o `None`.
+- `__iter__`: un `for` recorre los valores en orden. Vale un generador con `yield` o una clase con `__next__` y `StopIteration`.
 
-`Playlist` guarda las canciones en una `ListaEnlazada`. La misma canción puede aparecer más de una vez.
+`Setlist` guarda las pistas en una `ListaSimple`. La misma pista puede aparecer más de una vez.
 
-- `agregar(cancion)`: la inserta al final.
-- `quitar(id)`: saca la primera aparición. Si ese id no está en la playlist, lanza `CancionNoEncontrada`.
-- `cantidad()`
-- `__iter__` recorre la playlist usando el iterador de la lista enlazada.
+- `anotar(pista)`: la inserta al final.
+- `retirar(codigo)`: saca la primera aparición. Si ese codigo no está en el setlist, lanza `PistaNoEncontrada`.
+- `cuantas()`
+- `__iter__` recorre el setlist usando el iterador de la lista.
 
 ### Pregunta teórica
 
-Para borrar el último nodo hace falta conocer el penúltimo. En una lista enlazada simple, ¿dónde está guardada esa referencia? Una o dos oraciones.
+Para borrar el último nodo hace falta conocer el penúltimo. En esta lista simple, ¿en qué atributo del nodo anterior está esa referencia, y cómo se llega hasta él? Una o dos oraciones.
 
 ---
 
 ## Ejercicio 5 — Pila (10 pts)
 
-Definir `Pila` y `HistorialReproduccion`.
+Definir `Pila` y `PilaDeEscucha` en `ejercicio5.py`.
 
-`Pila` se implementa sobre `ListaEnlazada`.
+`Pila` se implementa sobre `ListaSimple`.
 
-- `apilar(dato)`, `desapilar()`, `ver_tope()`, `esta_vacia()`
-- `desapilar` y `ver_tope` sobre una pila vacía lanzan `PilaVaciaError`.
+- `empujar(dato)`, `sacar()`, `mirar()`, `sin_elementos()`
+- `sacar` y `mirar` sobre una pila vacía lanzan `PilaSinElementos`.
 
-`HistorialReproduccion` usa una `Pila` de `Cancion`.
+`PilaDeEscucha` usa una `Pila` de `Pista`.
 
-- `reproducir(cancion)`: apila la canción.
-- `anterior()`: devuelve la última canción reproducida y la saca. Si no hay ninguna, lanza `PilaVaciaError`.
-- `ultima()`: la devuelve sin sacarla. Si no hay, lanza `PilaVaciaError`.
+- `escuchar(pista)`: empujan la pista.
+- `volver()`: devuelve la última pista escuchada y la saca. Si no hay ninguna, lanza `PilaSinElementos`.
+- `actual()`: la devuelve sin sacarla. Si no hay, lanza `PilaSinElementos`.
 
 ### Pregunta teórica
 
-Se apilan `"A"`, después `"B"`, después `"C"`. Se desapila una vez. ¿Qué queda en el tope? ¿Cómo se llama esta disciplina?
+Se empujan `"Luna"`, después `"Sol"`, después `"Mar"`. Se saca una vez. ¿Qué queda en el tope? ¿Cómo se llama esta disciplina?
 
 ---
 
 ## Ejercicio 6 — Cola (10 pts)
 
-Definir `Cola` y `ColaReproduccion`.
+Definir `Cola` y `FilaDePedidos` en `ejercicio6.py`.
 
-`Cola` se implementa sobre `ListaEnlazada`.
+`Cola` se implementa sobre `ListaSimple`.
 
-- `encolar(dato)`, `desencolar()`, `ver_frente()`, `esta_vacia()`
-- `desencolar` y `ver_frente` sobre una cola vacía lanzan `ColaVaciaError`.
+- `entrar(dato)`, `salir()`, `ver_primero()`, `sin_elementos()`
+- `salir` y `ver_primero` sobre una cola vacía lanzan `ColaSinElementos`.
 
-`ColaReproduccion` usa una `Cola` de `Cancion`. Es la cola “up next”.
+`FilaDePedidos` usa una `Cola` de `Pista`. Es la fila de pedidos de la radio.
 
-- `encolar(cancion)`
-- `siguiente()`: devuelve la canción que entró primero y la saca. Si no hay ninguna, lanza `ColaVaciaError`.
-- `proxima()`: la muestra sin sacarla. Si no hay ninguna, lanza `ColaVaciaError`.
+- `pedir(pista)`
+- `pasar()`: devuelve la pista que entró primero y la saca. Si no hay ninguna, lanza `ColaSinElementos`.
+- `en_puerta()`: la muestra sin sacarla. Si no hay ninguna, lanza `ColaSinElementos`.
 
 ### Pregunta teórica
 
-Se encolan A, después B, después C. El primer `desencolar` devuelve A. ¿Por qué no devuelve C?
+Se hacen entrar `"Norte"`, después `"Sur"`, después `"Este"`. El primer `salir` devuelve `"Norte"`. ¿Por qué no devuelve `"Este"`?
 
 ---
 
 ## Ejercicio 7 — Búsqueda (10 pts)
 
-Definir `busqueda_lineal(canciones, campo, valor)` y `busqueda_binaria(canciones, campo, valor)`.
+Definir `buscar_lineal(pistas, campo, valor)` y `buscar_por_estreno(pistas, estreno)` en `ejercicio7.py`.
 
-Reciben y devuelven objetos `Cancion`. No convierten el catálogo a diccionarios.
+Reciben y devuelven objetos `Pista`. No convierten el catálogo a diccionarios.
 
-`busqueda_lineal` devuelve la lista de coincidencias, en el orden recibido. Si no hay ninguna, devuelve `[]`.
+`buscar_lineal` devuelve la lista de coincidencias, en el orden recibido. Si no hay ninguna, devuelve `[]`.
 
 - `campo == "titulo"`: igualdad con `titulo`.
-- `campo == "artista"`: igualdad con `artista`.
-- `campo == "genero"`: igualdad con `genero`.
+- `campo == "interprete"`: igualdad con `interprete`.
+- `campo == "estilo"`: igualdad con `estilo`.
 
-`busqueda_binaria` busca por igualdad y devuelve una `Cancion` o `None`. El llamado es válido cuando la lista ya está ordenada de menor a mayor por `campo`. Implementar la búsqueda a la mitad, con corte explícito. No recorrer toda la lista.
-
-`campo` en la binaria es `"titulo"`.
+`buscar_por_estreno` busca por igualdad de `estreno` y devuelve una `Pista` o `None`. El llamado es válido cuando la lista ya está ordenada de menor a mayor por `estreno`. Implementar la búsqueda a la mitad, con corte explícito. No recorrer toda la lista.
 
 ### Pregunta teórica
 
-La búsqueda binaria por título pide la lista ordenada por título. Si la lista está ordenada por año, ¿el resultado es confiable? Respondé sí o no, y por qué, en una oración.
+La búsqueda por estreno pide la lista ordenada por estreno. Si la lista está ordenada por titulo, ¿el resultado es confiable? Respondé sí o no, y por qué, en una oración.
 
 ---
 
 ## Ejercicio 8 — Ordenamiento (10 pts)
 
-Definir `ordenar_seleccion(canciones, campo, descendente)` y `ordenar_insercion(canciones, campo, descendente)`.
+Definir `por_seleccion(pistas, campo, descendente)` y `por_insercion(pistas, campo, descendente)` en `ejercicio8.py`.
 
-Las dos modifican el orden de la lista y devuelven esa misma lista. `campo` es `"anio"`, `"duracion"` o `"titulo"`. Con `descendente=False` el orden es de menor a mayor. `titulo` se compara como cadena.
+Las dos modifican el orden de la lista y devuelven esa misma lista. `campo` es `"estreno"`, `"segundos"` o `"titulo"`. Con `descendente=False` el orden es de menor a mayor. `titulo` se compara como cadena. `estreno` y `segundos` se comparan como enteros.
 
 Tienen que poder usarse así:
 
-- selección por `anio`, ascendente
-- inserción por `duracion`, ascendente
+- selección por `estreno`, descendente
+- inserción por `titulo`, ascendente
 
 ### Pregunta teórica
 
-De los dos algoritmos, ¿cuál es estable? Definí estable en una oración.
+De los dos algoritmos, ¿cuál es estable? Si dos pistas tienen el mismo estreno, ¿ese algoritmo conserva el orden en que estaban? Definí estable en una oración.
 
 ---
 
 ## Ejercicio 9 — Archivo de texto (9 pts)
 
-Definir `guardar_csv(ruta, biblioteca)` y `cargar_csv(ruta)`.
+Definir `exportar_csv(ruta, fonoteca)` e `importar_csv(ruta)` en `ejercicio9.py`.
 
-El archivo es CSV con encabezado, codificación UTF-8 y separador coma. Columnas, en este orden: `id,titulo,artista,album,genero,anio,duracion_seg`.
+El archivo es CSV con encabezado, codificación UTF-8 y separador coma. Columnas, en este orden: `codigo,interprete,titulo,estilo,disco,segundos,estreno`. No es el orden del constructor.
 
-- `guardar_csv` escribe todas las canciones de la biblioteca.
-- `cargar_csv` devuelve una `Biblioteca` con objetos `Cancion`.
-- Si el archivo no tiene encabezado, si una fila no tiene 7 columnas, o si un número no se puede convertir, lanza `ArchivoInvalidoError`.
+`biblioteca/pistas.csv` trae las pistas de este enunciado en ese orden de columnas.
 
-La tabla de versiones no entra en este archivo.
+- `exportar_csv` escribe todas las pistas de la fonoteca.
+- `importar_csv` devuelve una `Fonoteca` con objetos `Pista`.
+- Si el archivo no tiene encabezado, si una fila no tiene 7 columnas, o si un número no se puede convertir, lanza `ArchivoMalFormado`.
+
+La tabla de relecturas no entra en este archivo.
 
 ### Pregunta teórica
 
-Para leer el registro número 10 de este CSV, ¿hace falta leer los anteriores? Respondé sí o no, y decí si el acceso es secuencial o directo.
+Para leer el registro número 4 de `pistas.csv`, ¿hace falta leer los anteriores? Respondé sí o no, y decí si el acceso es secuencial o directo.
 
 ---
 
 ## Ejercicio 10 — Archivo binario (9 pts)
 
-Definir `guardar_binario(ruta, biblioteca)`, `cargar_binario(ruta)` y `actualizar_registro(ruta, posicion, cancion)`.
+Definir `guardar_binario(ruta, fonoteca)`, `cargar_binario(ruta)` y `actualizar_segundos(ruta, posicion, segundos)` en `ejercicio10.py`.
 
 Usar `struct` con formato estándar (`<`, sin padding). Las cadenas van en UTF-8, recortadas o rellenadas con `\0` al ancho del campo.
 
-Encabezado, 9 bytes: `"<4scI"`
+Encabezado, 12 bytes: `"<4sHIH"`
 
 | Campo | Formato | Valor |
 | --- | --- | --- |
-| magia | `4s` | `b"AYED"` |
-| tema | `c` | `b"M"` |
-| cantidad | `I` | cantidad de canciones |
+| magia | `4s` | `b"DISC"` |
+| formato | `H` | `1` |
+| cantidad | `I` | cantidad de pistas |
+| reserva | `H` | `0` |
 
-Registro, 98 bytes: `"<I40s32s16sHI"`
+Registro, 78 bytes: `"<H24s32s12sII"`
 
 | Campo | Formato |
 | --- | --- |
-| id | `I` |
-| titulo | `40s` |
-| artista | `32s` |
-| genero | `16s` |
-| anio | `H` |
-| duracion_seg | `I` |
+| estreno | `H` |
+| interprete | `24s` |
+| titulo | `32s` |
+| estilo | `12s` |
+| codigo | `I` |
+| segundos | `I` |
 
-`album` no se guarda en el binario de este examen. Al cargar, usar `album=""`.
+`disco` no se guarda en el binario de este examen. Al cargar, usar `disco=""`.
 
-`actualizar_registro` abre el archivo en lectura-escritura, se posiciona en el registro `posicion` (desde 0) y escribe solo ese registro. La cantidad del encabezado no cambia.
+`actualizar_segundos` abre el archivo en lectura-escritura, se posiciona en el campo `segundos` del registro `posicion` (desde 0) y escribe solo ese `I`. No reescribe el resto del registro. La cantidad del encabezado no cambia.
 
-- Magia distinta de `b"AYED"`, archivo más corto que el encabezado, o `posicion` fuera de rango: `ArchivoInvalidoError`.
+- Magia distinta de `b"DISC"`, archivo más corto que el encabezado, o `posicion` fuera de rango: `ArchivoMalFormado`.
 
 ### Pregunta teórica
 
-`actualizar_registro` cambia una canción sin reescribir el archivo entero. ¿Qué dato del layout permite calcular el byte donde empieza ese registro?
+`actualizar_segundos` cambia los segundos de una pista sin reescribir el registro entero. ¿Qué datos del layout permiten calcular el byte donde empieza ese campo?
